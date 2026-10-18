@@ -1,9 +1,13 @@
 import { HTML, CSS, JS, PHP, SQL, DJANGO, REACT, NODE, TS, GRAPHQL, MONGODB, EXPRESS, TAILWINDCSS, FIREBASE, FLASK, PYTORCH, PYTHON, OPENCV } from './svg/badges';
 import Tooltip from './Tooltip';
-import { SiSwift, SiApple, SiAmazonwebservices, SiFlask, SiSelenium, SiPandas, SiOpenai, SiPydantic } from 'react-icons/si';
+import { VscAzure } from 'react-icons/vsc';
+import { SiSwift, SiApple, SiAmazonwebservices, SiFlask, SiSelenium, SiPandas, SiOpenai, SiPydantic, SiNextdotjs, SiFastapi } from 'react-icons/si';
 
 
 export const badgeData = [
+    { id: 'nextjs', label: 'Next.js', Component: SiNextdotjs, color: '#dddfe8' },
+    { id: 'fastapi', label: 'FastAPI', Component: SiFastapi, color: '#009688' },
+    { id: 'azure', label: 'Azure AI Foundry · Azure hosting', Component: VscAzure, color: '#0089d6' },
     { id: 'html', label: 'HTML', Component: HTML },
     { id: 'css', label: 'CSS', Component: CSS },
     { id: 'js', label: 'JavaScript', Component: JS },
