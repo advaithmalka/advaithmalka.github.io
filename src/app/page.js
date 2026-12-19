@@ -20,6 +20,11 @@ const urlsToPing = [
     "https://advaithmalka-traffic-sim.hf.space/"
 ];
 
+function trackEmailClick(location) {
+    // Let the browser open the mail client immediately, even if Umami is unavailable.
+    window.umami?.track("contact_clicked", { destination: "email", location });
+}
+
 export default function Home() {
     const projects = projectData;
     const experience = experienceDataJson;
@@ -45,7 +50,14 @@ export default function Home() {
                     <p className="hero-meta">Virginia Tech <span aria-hidden="true">·</span> Computer Science</p>
                     <div className="hero-actions">
                         <Link href="#projects" className="quiet-button">Explore my work <span aria-hidden="true">↓</span></Link>
-                        <a href="/advaith-resume-2026-3.pdf" target="_blank" rel="noopener noreferrer" className="text-link">View resume <span aria-hidden="true">↗</span></a>
+                        <a
+                            href="/advaith-resume-2026-3.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-link"
+                            data-umami-event="resume_opened"
+                            data-umami-event-location="hero"
+                        >View resume <span aria-hidden="true">↗</span></a>
                     </div>
                 </FadeIn>
                 <a href="#projects" className="hero-scroll" aria-label="Scroll to projects"><span aria-hidden="true">↓</span></a>
@@ -141,11 +153,28 @@ export default function Home() {
                     <FadeIn>
                         <div id="contact" className="contact-panel glass-surface">
                             <p className="eyebrow">LET’S CONNECT</p>
-                            <div className="contact-heading"><h3>Have something<br /><em>interesting</em> in mind?</h3><a href="mailto:advaithmalka@vt.edu" className="quiet-button">Get in touch <span aria-hidden="true">↗</span></a></div>
+                            <div className="contact-heading">
+                                <h3>Have something<br /><em>interesting</em> in mind?</h3>
+                                <a href="mailto:advaithmalka@vt.edu" className="quiet-button" onClick={() => trackEmailClick("button")}>Get in touch <span aria-hidden="true">↗</span></a>
+                            </div>
                             <div className="contact-links">
-                                <a href="https://github.com/AdvaithMalka" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                                <a href="https://www.linkedin.com/in/advaithmalka" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                                <a href="mailto:advaithmalka@vt.edu">Email ↗</a>
+                                <a
+                                    href="https://github.com/AdvaithMalka"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    data-umami-event="contact_clicked"
+                                    data-umami-event-destination="github"
+                                    data-umami-event-location="links"
+                                >GitHub ↗</a>
+                                <a
+                                    href="https://www.linkedin.com/in/advaithmalka"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    data-umami-event="contact_clicked"
+                                    data-umami-event-destination="linkedin"
+                                    data-umami-event-location="links"
+                                >LinkedIn ↗</a>
+                                <a href="mailto:advaithmalka@vt.edu" onClick={() => trackEmailClick("links")}>Email ↗</a>
                             </div>
                         </div>
                     </FadeIn>

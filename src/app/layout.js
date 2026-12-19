@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 import Navbar from "@/components/Navbar";
@@ -28,6 +29,12 @@ export default function RootLayout({ children }) {
         <Navbar />
         {children}
         <Footer />
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="1af87f6f-ce38-4210-bf91-adda963f0f1c"
+          data-domains="advaithmalka.com"
+          data-exclude-hash="true"
+        />
       </body>
     </html>
   );

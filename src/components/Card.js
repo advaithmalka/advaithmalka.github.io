@@ -25,7 +25,15 @@ export default function Card({ title, desc, date, img, preview, diagram, link, b
                 <div className="lit-card-heading"><h3 className="lit-card-title">{title}</h3><div className="project-badges">{badges.slice().reverse().map((badge) => <TechnologyBadge key={badge} id={badge} />)}</div></div>
                 <p className="lit-card-text">{desc}</p>
                 <div className="lit-card-meta"><time dateTime={`20${year}-${month.padStart(2, "0")}`}>{monthLabel} 20{year}</time></div>
-                <a className="lit-card-view quiet-button" href={link} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} (opens in a new tab)`}>View</a>
+                <a
+                    className="lit-card-view quiet-button"
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${title} (opens in a new tab)`}
+                    data-umami-event="project_opened"
+                    data-umami-event-project={title}
+                >View</a>
             </div>
         </article>
     );

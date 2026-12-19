@@ -45,7 +45,14 @@ export default function Navbar() {
                 {links.map(([id, label]) => (
                     <Link key={id} href={`#${id}`} aria-current={activeSection === id ? "location" : undefined} onClick={() => setOpen(false)}>{label}</Link>
                 ))}
-                <a href="/advaith-resume-2026-3.pdf" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Resume <span aria-hidden="true">↗</span></a>
+                <a
+                    href="/advaith-resume-2026-3.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpen(false)}
+                    data-umami-event="resume_opened"
+                    data-umami-event-location="navbar"
+                >Resume <span aria-hidden="true">↗</span></a>
             </div>
         </nav>
     );
