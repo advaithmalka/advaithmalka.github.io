@@ -46,13 +46,14 @@ export default function Navbar() {
                     <Link key={id} href={`#${id}`} aria-current={activeSection === id ? "location" : undefined} onClick={() => setOpen(false)}>{label}</Link>
                 ))}
                 <a
+                    className="button-soft-white"
                     href="/advaith-resume-2026-3.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setOpen(false)}
                     data-umami-event="resume_opened"
                     data-umami-event-location="navbar"
-                >Resume <span aria-hidden="true">↗</span></a>
+                >Resume</a>
             </div>
         </nav>
     );

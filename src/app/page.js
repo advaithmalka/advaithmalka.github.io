@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { FaGithub, FaLinkedin, FaRegEnvelope } from "react-icons/fa6";
 
 import Card from "@/components/Card";
 import SkillSet from "@/components/SkillSet";
@@ -155,7 +156,11 @@ export default function Home() {
                             <p className="eyebrow">LET’S CONNECT</p>
                             <div className="contact-heading">
                                 <h3>Have something<br /><em>interesting</em> in mind?</h3>
-                                <a href="mailto:advaithmalka@vt.edu" className="quiet-button" onClick={() => trackEmailClick("button")}>Get in touch <span aria-hidden="true">↗</span></a>
+                                <a
+                                    href="mailto:advaithmalka@vt.edu"
+                                    className="quiet-button button-soft-white"
+                                    onClick={() => trackEmailClick("button")}
+                                >Get in touch</a>
                             </div>
                             <div className="contact-links">
                                 <a
@@ -165,7 +170,9 @@ export default function Home() {
                                     data-umami-event="contact_clicked"
                                     data-umami-event-destination="github"
                                     data-umami-event-location="links"
-                                >GitHub ↗</a>
+                                >
+                                    <FaGithub aria-hidden="true" /> GitHub
+                                </a>
                                 <a
                                     href="https://www.linkedin.com/in/advaithmalka"
                                     target="_blank"
@@ -173,8 +180,12 @@ export default function Home() {
                                     data-umami-event="contact_clicked"
                                     data-umami-event-destination="linkedin"
                                     data-umami-event-location="links"
-                                >LinkedIn ↗</a>
-                                <a href="mailto:advaithmalka@vt.edu" onClick={() => trackEmailClick("links")}>Email ↗</a>
+                                >
+                                    <FaLinkedin aria-hidden="true" /> LinkedIn
+                                </a>
+                                <a href="mailto:advaithmalka@vt.edu" onClick={() => trackEmailClick("links")}>
+                                    <FaRegEnvelope aria-hidden="true" /> Email
+                                </a>
                             </div>
                         </div>
                     </FadeIn>
