@@ -4,7 +4,7 @@
     "featured": true,
     "description": "Maps banking frustration across New York using 20,811 CFPB complaints, grouping six issue categories by county and comparing them with national patterns to guide financial inclusion pilots. Ranks complaint rates per 100k residents, scoring only areas with at least 30 complaints.",
     "img": "monopoly.png",
-    "link": "https://ashy-desert-0ad29150f.3.azurestaticapps.net/?state=36&layer=frustration&fips=36119",
+    "link": "https://github.com/zero2sudo-hokies/mastercard-x-microsoft",
     "date": "10/18/26",
     "badges": [
       "nextjs",
