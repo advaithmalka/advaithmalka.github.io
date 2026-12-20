@@ -17,7 +17,7 @@
   {
     "name": "OneRep",
     "featured": true,
-    "description": "Strength training tracker that uses Apple Watch motion sensors to detect sets and count lateral-raise reps on-device. Review rep counts, log weight, and run rest timers from your wrist. The watch saves workouts offline and syncs them to the companion iPhone app when it reconnects.",
+    "description": "Strength training tracker that uses Apple Watch motion sensors to detect sets and count reps in real time on-device. Review rep counts, log weight, and run rest timers from your wrist. The watch saves workouts offline and syncs them to the companion iPhone app when it reconnects.",
     "preview": "onerep",
     "link": "https://github.com/advaithmalka/OneRep",
     "date": "9/1/26",
@@ -89,7 +89,7 @@
     "name": "Squat Form Analyzer",
     "description": "Uses openCV + Mediapipe to analyze the depth of your squat.",
     "img": "squat.jpg",
-    "link": "https://squat-form-analyzer.streamlit.app/",
+    "link": "https://github.com/advaithmalka/squat-form-analyzer",
     "date": "7/29/24",
     "badges": [
       "python",
