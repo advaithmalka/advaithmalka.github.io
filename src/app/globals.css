@@ -54,8 +54,10 @@ button { font: inherit; }
 .section-heading { margin-bottom: 48px; }
 .section-heading h2, .section-heading h3, .about-title { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(36px, 4.5vw, 54px); font-weight: 400; letter-spacing: -.035em; line-height: 1.2; color: var(--foreground); }
 .section-heading > p:last-child:not(.eyebrow) { font-size: 15px; color: var(--muted); margin-top: 18px; }
-#projects > div:first-child .section-heading { text-align: center; }
+#projects .section-heading { text-align: center; }
 #projects .grid > div { height: 100%; }
+#projects .more-projects { margin-top: clamp(64px, 8vw, 104px); }
+.more-projects .section-heading h2 { font-size: clamp(28px, 3.5vw, 40px); }
 .about-title { margin-bottom: 28px; }
 .about-copy { font-size: 17px; line-height: 1.85; color: var(--muted); }
 .about-portrait { width: 400px; height: 400px; max-width: 100%; border-radius: 50%; border: 1px solid rgba(255,255,255,.15); box-shadow: 0 16px 60px rgba(0,0,0,.25); }

@@ -12,6 +12,9 @@ import FadeIn from "@/components/FadeIn";
 import projectData from "@/data/project-data.json";
 import experienceDataJson from "@/data/experience-data.json";
 
+const featuredProjects = projectData.filter((project) => project.featured);
+const moreProjects = projectData.filter((project) => !project.featured);
+
 const urlsToPing = [
     "https://advaithmalka-nc-calculator-api.hf.space/",
     "https://advaithmalka-structai-api.hf.space/",
@@ -26,8 +29,28 @@ function trackEmailClick(location) {
     window.umami?.track("contact_clicked", { destination: "email", location });
 }
 
+function ProjectGrid({ projects }) {
+    return (
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => (
+                <FadeIn key={project.name}>
+                    <Card
+                        title={project.name}
+                        desc={project.description}
+                        link={project.link}
+                        img={project.img}
+                        preview={project.preview}
+                        diagram={project.diagram}
+                        date={project.date}
+                        badges={project.badges}
+                    />
+                </FadeIn>
+            ))}
+        </div>
+    );
+}
+
 export default function Home() {
-    const projects = projectData;
     const experience = experienceDataJson;
 
     useEffect(() => {
@@ -66,25 +89,14 @@ export default function Home() {
 
             {/* Projects Section */}
             <section id="projects" className="container mx-auto px-6 py-24">
-                <FadeIn>
-                    <div className="section-heading"><h2>Projects</h2></div>
-                </FadeIn>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {projects.map((project, idx) => (
-                        <FadeIn key={idx}>
-                            <Card
-                                title={project.name}
-                                desc={project.description}
-                                link={project.link}
-                                img={project.img}
-                                preview={project.preview}
-                                diagram={project.diagram}
-                                date={project.date}
-                                badges={project.badges}
-                            />
-                        </FadeIn>
-                    ))}
-                </div>
+                <section aria-labelledby="featured-projects-heading">
+                    <div className="section-heading"><h2 id="featured-projects-heading">Featured projects</h2></div>
+                    <ProjectGrid projects={featuredProjects} />
+                </section>
+                <section className="more-projects" aria-labelledby="more-projects-heading">
+                    <div className="section-heading"><h2 id="more-projects-heading">More projects</h2></div>
+                    <ProjectGrid projects={moreProjects} />
+                </section>
             </section>
 
             {/* About Section */}
